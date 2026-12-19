@@ -259,6 +259,9 @@
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CFE0E9]/15 border border-[#CFE0E9]/30 text-[#CFE0E9] text-xs font-bold uppercase tracking-wider">
                 <i class="fa-solid fa-graduation-cap"></i> MEDICINA UFC — CAMPUS FORTALEZA • ENEM 2027
               </div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#CFE0E9]/10 border border-[#CFE0E9]/20 text-[#CFE0E9]/90 text-xs font-mono font-semibold">
+                <i class="fa-regular fa-clock"></i> <span id="live-datetime">--</span>
+              </div>
               <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                 Sua aprovação em Medicina na UFC Fortaleza começa hoje.
               </h2>
@@ -1117,6 +1120,21 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
+    }
+
+    function updateLiveDateTime() {
+      const now = new Date();
+      const diasSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+      const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+      const diaSemana = diasSemana[now.getDay()];
+      const dia = now.getDate();
+      const mes = meses[now.getMonth()];
+      const ano = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      const el = document.getElementById('live-datetime');
+      if (el) el.textContent = `${diaSemana}, ${dia} de ${mes} de ${ano} • ${hh}:${mm}:${ss}`;
     }
 
     function getLocalDateKey() {
@@ -2332,6 +2350,9 @@
       const diffDays = Math.max(0, Math.ceil((startJan2027 - todayMidnight) / (1000 * 60 * 60 * 24)));
       const cdEl = document.getElementById('countdown-days');
       if (cdEl) cdEl.textContent = diffDays;
+
+      updateLiveDateTime();
+      setInterval(updateLiveDateTime, 1000);
     });
 
     // =========================================================================
